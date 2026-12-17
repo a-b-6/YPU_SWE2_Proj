@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order App</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; max-width: 480px; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 6px; }
+    button { margin-top: 16px; padding: 8px 16px; }
+    #result { margin-top: 20px; font-weight: bold; }
+    .error { color: #b00020; }
+    .ok { color: #0a7a2f; }
+  </style>
+</head>
+<body>
+  <h1>Place an order</h1>
+
+  <label for="customerId">Customer ID</label>
+  <input id="customerId" name="customerId" type="text" />
+
+  <label for="quantity">Quantity</label>
+  <input id="quantity" name="quantity" type="number" />
+
+  <label for="unitPrice">Unit price</label>
+  <input id="unitPrice" name="unitPrice" type="number" step="0.01" />
+
+  <button id="submit" type="button">Place order</button>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('submit').addEventListener('click', async () => {
+      const body = {
+        customerId: document.getElementById('customerId').value,
+        quantity: Number(document.getElementById('quantity').value),
+        unitPrice: Number(document.getElementById('unitPrice').value)
+      };
+
+      const result = document.getElementById('result');
+
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      const data = await response.text();
+
+      if (response.status === 201) {
+        const order = JSON.parse(data);
+        result.className = 'ok';
+        result.textContent = 'Order ' + order.status + ' - total ' + order.total;
+      } else {
+        result.className = 'error';
+        result.textContent = 'Request rejected: ' + data;
+      }
+    });
+  </script>
+</body>
+</html>
