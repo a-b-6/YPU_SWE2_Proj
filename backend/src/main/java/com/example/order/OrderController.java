@@ -31,6 +31,6 @@ public class OrderController {
     public ResponseEntity<Order> find(@PathVariable String id) {
         return service.findById(id)
                 .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.ok().build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
