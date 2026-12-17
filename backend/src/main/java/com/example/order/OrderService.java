@@ -28,7 +28,7 @@ public class OrderService {
         if (customerId == null || customerId.isBlank()) {
             throw new IllegalArgumentException("Customer id is required");
         }
-        if (quantity < 0) {
+        if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
         }
         if (unitPrice <= 0) {
@@ -51,7 +51,7 @@ public class OrderService {
     }
 
     private double applyDiscount(double subtotal) {
-        if (subtotal >= 100) {
+        if (subtotal > 100) {
             return subtotal * 0.90;
         }
         return subtotal;
